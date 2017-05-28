@@ -1,5 +1,23 @@
 # Overview of internals
 
+## Processing a translation unit
+
+1. Find variables, URLs etc., separating the string into translatable and non-translatable fragments
+2. Process each translatable fragment:
+    1. Find and remove any accelerator symbols
+    2. Find the words in the fragment (using \w)
+    3. Detect the words unchanged in translation (e.g., "GNOME") [future: list of unchanged words to be translated anyway?]
+    4. Replace each word with its translation:
+        1. Determine the case and convert the word to lowercase
+        2. Search for the word in the dictionary
+            - if found, convert the translation to the source case and insert it
+            - if not found, leave the source word unchanged and mark the string
+        3. Insert the removed accelerator symbols back into the fragment
+3. Concatenate the fragments into a string
+4. Write the new translated string into the translation unit
+
+
+
 ## Dictionary conceptual structure
     +----+ ¹    +---------------+
     |Word| ----<| Translation   |
