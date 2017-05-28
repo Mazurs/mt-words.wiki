@@ -24,12 +24,14 @@
     +----*      +---------------+
                 |is_problematic |
                 |prevalence     |
+                |needs_review   |
                 |tags [optional]|
                 +---------------+
 
 A word can have many translations, which can be single words or phrases. Translations can have these properties:
-- is_problematic: indicates that using this translation may warrant sentence review.
+- is_problematic: indicates that using this translation may warrant sentence review
 - prevalence: indicates the likelihood that this particular translation is more appropriate than the alternatives (only useful, if there are alternative translations)
+- needs_review: indicates that the translation is new and not approved yet
 - tags: list of additional strings, that might convey useful information, maybe
 
 Example in code:
