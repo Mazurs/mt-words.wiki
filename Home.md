@@ -41,3 +41,5 @@ Example in code:
         {transl:"short one",is_problematic:False,prevalence:1},
     ]}
 If `is_problematic` is omitted, it is assumed to be `False`. If `prevalence` is omitted when multiple translations are available, any one of those can be chosen. In this example "translation" will be picked, because it has higher `prevalence`.
+
+This software depends on translate-toolkit libraries and should work if Ubuntu 18.04 has python3-translate package installed.
